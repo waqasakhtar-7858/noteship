@@ -1,0 +1,26 @@
+# Files that are not sent to Docker. This keeps the build fast and keeps
+# secrets out of the image.
+
+# Secrets
+.env
+.env.*
+
+# Created again inside the image
+**/node_modules
+.next
+geo
+generated
+src/generated
+
+# Git, docs and DevOps files: the app does not need them to run
+.git
+.github
+*.md
+Dockerfile
+compose.yaml
+
+# Tests and their reports
+tests
+coverage
+playwright-report
+test-results

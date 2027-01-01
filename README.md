@@ -19,6 +19,48 @@ The application is [Umami](https://github.com/umami-software/umami), version
 them on a dashboard. It is written in TypeScript with Next.js, and it stores its
 data in PostgreSQL.
 
+## Run it with Docker
+
+You need [Docker Desktop](https://www.docker.com/products/docker-desktop/) and
+about 4 GB of free memory for the first build.
+
+1. Create your settings file, then replace every `change-me` in it:
+
+   ```
+   cp .env.example .env
+   ```
+
+2. Build the image and start the app and its database:
+
+   ```
+   docker compose up --build -d
+   ```
+
+3. Wait until both containers show `healthy`:
+
+   ```
+   docker compose ps
+   ```
+
+4. Open http://localhost:3000. Umami creates a first user, `admin` with the
+   password `umami`. Change this password after the first login.
+
+| Command | What it does |
+|---|---|
+| `docker compose logs -f app` | Shows the app's log |
+| `docker compose down` | Stops and removes the containers. The data stays. |
+| `docker compose down -v` | Also deletes the database volume, with **all data** |
+
+### How it works
+
+- **`Dockerfile`** builds the app in separate stages. Only the finished app goes
+  into the final image, and it runs as a normal user, not as root.
+- **`docker/entrypoint.sh`** creates or updates the database tables, then starts
+  the web server.
+- **`compose.yaml`** starts PostgreSQL first, waits until it is healthy, and then
+  starts the app. The data is stored in the named volume `db-data`.
+- **`.env`** holds the passwords. Git ignores it, so it is never pushed.
+
 ## Credit and license
 
 We did not write the application. All credit for it goes to Umami Software, Inc.
