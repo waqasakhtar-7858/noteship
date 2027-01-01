@@ -19,6 +19,16 @@ The application is [Umami](https://github.com/umami-software/umami), version
 them on a dashboard. It is written in TypeScript with Next.js, and it stores its
 data in PostgreSQL.
 
+## Credit and license
+
+We did not write the application. All credit for it goes to Umami Software, Inc.
+and its contributors. It is used under the MIT license, which is kept in
+[LICENSE](LICENSE).
+
+The original project has its own Dockerfile, Compose, Podman, hosting and GitHub
+Actions files. We left those out of the import, because writing the DevOps files
+is our work in this project.
+
 ## Health check
 
 `GET /api/health` tells us if the app can really do its work. It needs no login.
@@ -30,16 +40,6 @@ data in PostgreSQL.
 
 Umami also has `/api/heartbeat`. That one only shows that the web server is
 running, so it stays `200` even when the database is down.
-
-## Credit and license
-
-We did not write the application. All credit for it goes to Umami Software, Inc.
-and its contributors. It is used under the MIT license, which is kept in
-[LICENSE](LICENSE).
-
-The original project has its own Dockerfile, Compose, Podman, hosting and GitHub
-Actions files. We left those out of the import, because writing the DevOps files
-is our work in this project.
 
 ## Use of AI
 
