@@ -39,6 +39,7 @@ const TAGS: Record<string, string> = {
   boards: 'Boards',
   config: 'Configuration',
   dashboard: 'Dashboard',
+  health: 'System',
   heartbeat: 'System',
   links: 'Links',
   me: 'Account',
@@ -106,7 +107,7 @@ function getAudience(path: string): ApiAudience {
   }
 
   if (
-    ['/api/admin', '/api/dashboard', '/api/heartbeat', '/api/scripts'].some(
+    ['/api/admin', '/api/dashboard', '/api/health', '/api/heartbeat', '/api/scripts'].some(
       prefix => path === prefix || path.startsWith(`${prefix}/`),
     )
   ) {
