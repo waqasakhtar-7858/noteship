@@ -19,6 +19,18 @@ The application is [Umami](https://github.com/umami-software/umami), version
 them on a dashboard. It is written in TypeScript with Next.js, and it stores its
 data in PostgreSQL.
 
+## Health check
+
+`GET /api/health` tells us if the app can really do its work. It needs no login.
+
+| Status | Meaning |
+|---|---|
+| `200` | The app is running and the database answered |
+| `503` | The app is running, but the database failed or did not answer in 3 seconds |
+
+Umami also has `/api/heartbeat`. That one only shows that the web server is
+running, so it stays `200` even when the database is down.
+
 ## Credit and license
 
 We did not write the application. All credit for it goes to Umami Software, Inc.
