@@ -29,6 +29,18 @@ The original project has its own Dockerfile, Compose, Podman, hosting and GitHub
 Actions files. We left those out of the import, because writing the DevOps files
 is our work in this project.
 
+## Health check
+
+`GET /api/health` tells us if the app can really do its work. It needs no login.
+
+| Status | Meaning |
+|---|---|
+| `200` | The app is running and the database answered |
+| `503` | The app is running, but the database failed or did not answer in 3 seconds |
+
+Umami also has `/api/heartbeat`. That one only shows that the web server is
+running, so it stays `200` even when the database is down.
+
 ## Use of AI
 
 We used Claude, an AI assistant, to help write the DevOps files and documentation.

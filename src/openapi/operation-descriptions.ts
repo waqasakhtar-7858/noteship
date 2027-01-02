@@ -152,6 +152,11 @@ export const operationDescriptions: Record<string, OperationDescription> = {
     description:
       "Creates or updates the current user's personal dashboard with the supplied name, description, and configuration.",
   },
+  'GET /api/health': {
+    summary: 'Check application and database health',
+    description:
+      'Returns 200 when the application can query its database, and 503 when it cannot.',
+  },
   'GET /api/heartbeat': {
     summary: 'Check application availability',
     description:
